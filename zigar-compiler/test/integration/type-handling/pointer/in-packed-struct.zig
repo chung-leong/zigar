@@ -2,7 +2,7 @@ const std = @import("std");
 
 pub var number: i32 = 1234;
 
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     ptr1: *i32,
     ptr2: *i32,
     number: u10,

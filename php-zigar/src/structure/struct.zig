@@ -199,7 +199,7 @@ pub const Struct = struct {
                     }
                 };
                 if (symbol_type == .variable) continue;
-                const symbol_type_value = php.createValueLong(@intFromEnum(symbol_type));
+                const symbol_type_value = php.createValueLong(@backingInt(symbol_type));
                 const symbol_name_value = get: {
                     if (callback != null) {
                         const cb_args: [2]Value = .{
@@ -256,7 +256,7 @@ pub const Struct = struct {
                 const index = iter.currentIndex().?;
                 const symbol_type_value = try php.getHashEntry(symbol_types, index);
                 const symbol_type_long = try php.getValueLong(symbol_type_value);
-                const symbol_type: SymbolType = @enumFromInt(symbol_type_long);
+                const symbol_type: SymbolType = @fromBackingInt(@intCast(symbol_type_long));
                 const symbol_name = try php.getValueString(symbol_name_value);
                 switch (symbol_type) {
                     .function => php.unregisterFunction(symbol_name),
@@ -285,7 +285,7 @@ pub const Struct = struct {
         try Super.setStorage(self, buffer, table);
         const class = ZigClassEntry.fromStructure(self);
         if (class.flags.@"struct".is_packed) {
-            // mark buffer as packed so that child fields that are vectors are correctly handled
+            // mark buffer as bitpack so that child fields that are vectors are correctly handled
             buffer.flags.contains_packed_data = true;
         }
     }

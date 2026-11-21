@@ -1,6 +1,6 @@
 const std = @import("std");
 
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     state: bool = false,
     number1: comptime_float = 100,
     number2: comptime_float = 200,

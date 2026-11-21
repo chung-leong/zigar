@@ -19,7 +19,7 @@ pub fn get(comptime T: type) ?type {
     return switch (@typeInfo(T)) {
         .@"union" => |un| un.tag_type orelse debug_tag: {
             if (builtin.mode == .safe or builtin.mode == .debug) {
-                if (un.layout != .@"extern" and un.layout != .@"packed") {
+                if (un.layout != .@"extern" and un.layout != .@"bitpack") {
                     break :debug_tag util.IntFor(un.field_names.len);
                 }
             }

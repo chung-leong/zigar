@@ -1,4 +1,4 @@
-pub const Struct = packed struct {
+pub const Struct = bitpack struct {
     number1: i12,
     number2: i12,
 };

@@ -49,7 +49,7 @@ pub fn Boolean(comptime attrs: Attributes) type {
             }
 
             pub fn getAt(self: @This(), buffer: *ByteBuffer, comptime bit_offset: u3) Error!Value {
-                // use a packed struct to access the boolean when there's a bit offset
+                // use a bitpack struct to access the boolean when there's a bit offset
                 const AT = accessor.WithBitOffset(T, bit_offset);
                 const byte_size = (@bitSizeOf(AT) + 7) / 8;
                 const bytes: []const u8 = try buffer.data(self.byte_offset + byte_size, false);

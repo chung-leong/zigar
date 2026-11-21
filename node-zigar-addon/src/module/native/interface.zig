@@ -22,7 +22,7 @@ pub fn Module(comptime Value: type) type {
         exports: *const Exports,
 
         pub const current_revision = 8;
-        pub const Attributes = packed struct(u32) {
+        pub const Attributes = bitpack struct(u32) {
             little_endian: bool,
             runtime_safety: bool,
             libc: bool,
@@ -117,7 +117,7 @@ pub const StructurePurpose = enum {
     }
 };
 
-pub const StructureFlags = packed union {
+pub const StructureFlags = bitpack union {
     common: Common,
     primitive: Primitive,
     array: Array,
@@ -136,7 +136,7 @@ pub const StructureFlags = packed union {
     function: Function,
     @"comptime": Comptime,
 
-    pub const Common = packed struct(u32) {
+    pub const Common = bitpack struct(u32) {
         has_value: bool,
         has_object: bool,
         has_pointer: bool,
@@ -144,7 +144,7 @@ pub const StructureFlags = packed union {
         has_proxy: bool,
         _: u27 = 0,
     };
-    pub const Primitive = packed struct(u32) {
+    pub const Primitive = bitpack struct(u32) {
         has_value: bool = true,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -153,7 +153,7 @@ pub const StructureFlags = packed union {
         is_size: bool = false,
         _: u26 = 0,
     };
-    pub const Array = packed struct(u32) {
+    pub const Array = bitpack struct(u32) {
         has_value: bool = false,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -165,7 +165,7 @@ pub const StructureFlags = packed union {
         is_clamped_array: bool = false,
         _: u23 = 0,
     };
-    pub const Struct = packed struct(u32) {
+    pub const Struct = bitpack struct(u32) {
         has_value: bool = false,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -177,7 +177,7 @@ pub const StructureFlags = packed union {
         is_optional: bool = false,
         _: u23 = 0,
     };
-    pub const Union = packed struct(u32) {
+    pub const Union = bitpack struct(u32) {
         has_value: bool = false,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -190,7 +190,7 @@ pub const StructureFlags = packed union {
         is_packed: bool = false,
         _: u22 = 0,
     };
-    pub const ErrorUnion = packed struct(u32) {
+    pub const ErrorUnion = bitpack struct(u32) {
         has_value: bool = true,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -198,7 +198,7 @@ pub const StructureFlags = packed union {
         has_proxy: bool = false,
         _: u27 = 0,
     };
-    pub const ErrorSet = packed struct(u32) {
+    pub const ErrorSet = bitpack struct(u32) {
         has_value: bool = true,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -207,7 +207,7 @@ pub const StructureFlags = packed union {
         is_global: bool = false,
         _: u26 = 0,
     };
-    pub const Enum = packed struct(u32) {
+    pub const Enum = bitpack struct(u32) {
         has_value: bool = true,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -216,7 +216,7 @@ pub const StructureFlags = packed union {
         is_open_ended: bool = false,
         _: u26 = 0,
     };
-    pub const Optional = packed struct(u32) {
+    pub const Optional = bitpack struct(u32) {
         has_value: bool = true,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -225,7 +225,7 @@ pub const StructureFlags = packed union {
         has_selector: bool = false,
         _: u26 = 0,
     };
-    pub const Pointer = packed struct(u32) {
+    pub const Pointer = bitpack struct(u32) {
         has_value: bool = false,
         has_object: bool = false,
         has_pointer: bool = true,
@@ -238,7 +238,7 @@ pub const StructureFlags = packed union {
         is_nullable: bool = false,
         _: u22 = 0,
     };
-    pub const Slice = packed struct(u32) {
+    pub const Slice = bitpack struct(u32) {
         has_value: bool = false,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -251,7 +251,7 @@ pub const StructureFlags = packed union {
         is_opaque: bool = false,
         _: u22 = 0,
     };
-    pub const Vector = packed struct(u32) {
+    pub const Vector = bitpack struct(u32) {
         has_value: bool = false,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -261,7 +261,7 @@ pub const StructureFlags = packed union {
         is_clamped_array: bool = false,
         _: u25 = 0,
     };
-    pub const Opaque = packed struct(u32) {
+    pub const Opaque = bitpack struct(u32) {
         has_value: bool = false,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -269,7 +269,7 @@ pub const StructureFlags = packed union {
         has_proxy: bool = false,
         _: u27 = 0,
     };
-    pub const ArgStruct = packed struct(u32) {
+    pub const ArgStruct = bitpack struct(u32) {
         has_value: bool = false,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -280,7 +280,7 @@ pub const StructureFlags = packed union {
         is_async: bool = false,
         _: u24 = 0,
     };
-    pub const VariadicStruct = packed struct(u32) {
+    pub const VariadicStruct = bitpack struct(u32) {
         has_value: bool = false,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -291,7 +291,7 @@ pub const StructureFlags = packed union {
         is_async: bool = false,
         _: u24 = 0,
     };
-    pub const Function = packed struct(u32) {
+    pub const Function = bitpack struct(u32) {
         has_value: bool = false,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -299,7 +299,7 @@ pub const StructureFlags = packed union {
         has_proxy: bool = false,
         _: u27 = 0,
     };
-    pub const Comptime = packed struct(u32) {
+    pub const Comptime = bitpack struct(u32) {
         has_value: bool = true,
         has_object: bool = false,
         has_pointer: bool = false,
@@ -323,7 +323,7 @@ pub const MemberType = enum {
     unsupported,
 };
 
-pub const MemberFlags = packed struct(u32) {
+pub const MemberFlags = bitpack struct(u32) {
     is_required: bool = false,
     is_read_only: bool = false,
     is_part_of_set: bool = false,

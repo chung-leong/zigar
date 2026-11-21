@@ -80,7 +80,7 @@ pub fn WithBitOffset(comptime T: type, comptime bit_offset: u3) type {
     const field_names: [2][]const u8 = .{ "padding", "value" };
     const field_types: [2]type = .{ @Int(.unsigned, bit_offset), T };
     const field_attrs: [2]std.lang.Type.Struct.FieldAttributes = .{ .{}, .{} };
-    return @Struct(.@"packed", null, &field_names, &field_types, &field_attrs);
+    return @Struct(.@"bitpack", null, &field_names, &field_types, &field_attrs);
 }
 
 pub fn getOpaqueTarget(comptime T: type, value: *const Value) !*T {

@@ -1,6 +1,6 @@
 const std = @import("std");
 
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     number1: i12 = 100,
     number2: i40 = 200,
     state: bool = false,
@@ -13,7 +13,7 @@ pub fn print() void {
     std.debug.print("{any}\n", .{struct_a});
 }
 
-pub const StructB = packed struct {
+pub const StructB = bitpack struct {
     number1: i2 = 1,
     number2: i137 = 12345678901234567890,
     state: bool = false,

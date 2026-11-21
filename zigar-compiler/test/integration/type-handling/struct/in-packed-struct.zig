@@ -1,10 +1,10 @@
 const std = @import("std");
 
-pub const Struct = packed struct {
+pub const Struct = bitpack struct {
     number1: i12,
     number2: i12,
 };
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     struct1: Struct = .{ .number1 = 10, .number2 = 20 },
     struct2: Struct = .{ .number1 = 11, .number2 = 21 },
     number: u10 = 100,

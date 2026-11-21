@@ -49,7 +49,7 @@ pub const ZigClassEntry = struct {
     byte_size: ?usize,
     instance: Scope = undefined,
     static: Scope = undefined,
-    status: packed struct {
+    status: bitpack struct {
         defined: bool = false,
         finalized: bool = false,
         activated: bool = false,

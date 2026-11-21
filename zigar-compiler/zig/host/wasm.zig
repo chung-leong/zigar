@@ -223,7 +223,7 @@ export fn freeScratchMemory(bytes: [*]u8, len: usize, byte_align: u16) void {
 }
 
 export fn getModuleAttributes() u32 {
-    const attributes: packed struct(u32) {
+    const attributes: bitpack struct(u32) {
         little_endian: bool = builtin.target.cpu.arch.endian() == .little,
         runtime_safety: bool = switch (builtin.mode) {
             .debug, .safe => true,

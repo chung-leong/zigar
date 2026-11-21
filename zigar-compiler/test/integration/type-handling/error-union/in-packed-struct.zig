@@ -2,7 +2,7 @@ const std = @import("std");
 
 pub const Error = error{ GoldfishDied, NoMoney };
 
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     number1: Error!i12 = Error.GoldfishDied,
     number2: Error!i40 = 200,
     state: bool = false,

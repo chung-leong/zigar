@@ -166,7 +166,7 @@ pub const CallDispatcher = struct {
         path: *String,
         fd_stat: std.os.wasi.fdstat_t,
         dir_iter: ?*DirEntryIterator = null,
-        flags: packed struct {
+        flags: bitpack struct {
             is_owner: bool = false,
             has_alias: bool = false,
         } = .{},

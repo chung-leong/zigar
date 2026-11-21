@@ -13,7 +13,7 @@ pub const ByteBuffer = struct {
     ref_count: u32 = 1,
     alignment: std.mem.Alignment = .@"1",
     bit_offset: u3 = 0,
-    flags: packed struct {
+    flags: bitpack struct {
         uninitialized: bool = true,
         read_only: bool = false,
         inaccessible: bool = false,

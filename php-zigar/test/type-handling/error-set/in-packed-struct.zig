@@ -7,7 +7,7 @@ pub const StrangeError = error{
     CondomBrokeYouPregnant,
     NoMoreBeer,
 };
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     err1: StrangeError = StrangeError.SystemIsOnFire,
     err2: StrangeError = StrangeError.DogAteAllMemory,
     number: u10 = 100,

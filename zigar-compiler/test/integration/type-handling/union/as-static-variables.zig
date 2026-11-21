@@ -54,12 +54,12 @@ pub fn useMonkey() void {
     bare_union = BareUnion{ .monkey = 777 };
 }
 
-const PackedUnion = packed union {
-    first: packed struct {
+const PackedUnion = bitpack union {
+    first: bitpack struct {
         one_bit: bool,
         seven_bits: u7,
     },
-    second: packed struct {
+    second: bitpack struct {
         four_bits: u4,
         another_four_bits: u4,
     },

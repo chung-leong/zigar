@@ -11,7 +11,7 @@ fn calculate(comptime T: type, comptime checking: anytype) u64 {
         .@"struct" => |st| {
             xxhash.update(switch (st.layout) {
                 .@"extern" => "extern struct",
-                .@"packed" => "packed struct",
+                .@"bitpack" => "bitpack struct",
                 else => "struct",
             });
             if (st.backing_integer) |BIT| {

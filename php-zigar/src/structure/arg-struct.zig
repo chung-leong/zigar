@@ -25,7 +25,7 @@ const invokeMethod = structure.invokeMethod;
 const Pointer = structure.Pointer;
 
 pub const ArgStruct = struct {
-    flags: packed struct {
+    flags: bitpack struct {
         has_allocator: bool = false,
         has_promise: bool = false,
         has_callback: bool = false,

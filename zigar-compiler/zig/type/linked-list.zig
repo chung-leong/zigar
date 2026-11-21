@@ -13,7 +13,7 @@ fn MarkedPointer(comptime T: type) type {
             previous_allocated,
         };
         const state_mask: usize = std.math.maxInt(u2);
-        const PtrState = packed struct(usize) {
+        const PtrState = bitpack struct(usize) {
             value: usize = 0,
 
             pub inline fn init(p: *T, s: State) @This() {

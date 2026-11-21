@@ -1,7 +1,7 @@
 const std = @import("std");
 
 pub const Error = error{ GoldfishDied, NoMoney };
-pub const Struct = packed struct {
+pub const Struct = bitpack struct {
     number1: i12,
     number2: i12,
 };

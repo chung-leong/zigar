@@ -22,7 +22,7 @@ pub fn ComptimeFree(comptime T: type) type {
                 field_attrs[i] = .{
                     .default_value_ptr = null,
                     .@"comptime" = false,
-                    .@"align" = if (st.layout != .@"packed") @alignOf(field_types[i]) else 0,
+                    .@"align" = if (st.layout != .@"bitpack") @alignOf(field_types[i]) else 0,
                 };
             }
             break :derive @Struct(st.layout, st.backing_integer, &field_names, &field_types, &field_attrs);

@@ -62,7 +62,7 @@ pub const Vector = struct {
         const class = ZigClassEntry.fromStructure(self);
         const static = class.getStaticData(@This());
         if (static.is_bool_element) {
-            // boolean vectors are always packed
+            // boolean vectors are always bitpack
             buffer.flags.contains_packed_data = true;
         }
     }

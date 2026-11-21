@@ -1,6 +1,6 @@
 const std = @import("std");
 
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     array1: [4]i32 = .{ 1, 2, 3, 4 },
     array2: [4]i32 = .{ 2, 3, 4, 5 },
     number: u10 = 100,

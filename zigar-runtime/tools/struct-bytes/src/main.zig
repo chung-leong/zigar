@@ -41,7 +41,7 @@ const Structs = struct {
     const SingleInt32 = struct {
         number: i32 = 1234,
     };
-    const MisalignedInt64 = packed struct {
+    const MisalignedInt64 = bitpack struct {
         flag1: bool = true,
         flag2: bool = false,
         number: i64 = 1234567890,

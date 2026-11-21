@@ -285,7 +285,7 @@ pub const Syscall = extern struct {
         writev,
         write_stderr,
     };
-    pub const Mask = packed struct {
+    pub const Mask = bitpack struct {
         mkdir: bool = false,
         open: bool = false,
         readlink: bool = false,
@@ -323,7 +323,7 @@ const Dirent = switch (os) {
         namlen: c_ushort,
         name: [260]u8,
     },
-    .linux => std.c.dirent64, // as std.os.linux.dirent64 in 64-bit OS
+    // .linux => std.c.dirent64, // as std.os.linux.dirent64 in 64-bit OS
     else => std.c.dirent,
 };
 const Dirent64 = switch (os) {
@@ -481,8 +481,8 @@ const F = switch (os) {
         pub const SETLK = GET_SET_LK.SETLK;
         pub const SETLKW = GET_SET_LK.SETLKW;
 
-        const is_mips = builtin.cpu.arch.isMIPS();
-        const is_sparc = builtin.cpu.arch.isSpirV();
+        const is_mips = builtin.cpu.arch.isMips();
+        const is_sparc = builtin.cpu.arch.isSpirv();
         const GET_SET_LK = if (@sizeOf(usize) == 8) extern struct {
             pub const GETLK = if (is_mips) 14 else if (is_sparc) 7 else 5;
             pub const SETLK = if (is_mips) 6 else if (is_sparc) 8 else 6;
@@ -543,7 +543,7 @@ const F = switch (os) {
     else => std.c.F,
 };
 const O = switch (os) {
-    .windows => packed struct(u32) {
+    .windows => bitpack struct(u32) {
         ACCMODE: std.posix.ACCMODE = .RDONLY,
         _2: u2 = 0,
         RANDOM: bool = false,
@@ -5234,7 +5234,7 @@ pub fn Win32Substitute(comptime redirector: type) type {
             if (offset == 0xffff_ffff and offset_high == 0xffff_ffff) return -1;
             const low = @as(u64, offset);
             const high = @as(u64, offset_high);
-            return cast(off64_t, low | high << 32, true) catch null;
+            return cast(off64_t, low | (high << 32), true) catch null;
         }
 
         fn signalBeginning(overlapped: ?*c.OVERLAPPED) void {
@@ -5271,7 +5271,7 @@ pub fn Win32Substitute(comptime redirector: type) type {
                     },
                     else => offset.*,
                 },
-                .@"struct" => @as(u64, offset[0]) | @as(u64, offset[1]) << 32,
+                .@"struct" => @as(u64, offset[0]) | (@as(u64, offset[1]) << 32),
                 else => @compileError("Unexpected: " ++ @typeName(T)),
             };
             return @intCast(value);

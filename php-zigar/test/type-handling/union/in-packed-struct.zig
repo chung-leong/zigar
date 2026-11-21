@@ -6,7 +6,7 @@ pub const Variant = union(ValueType) {
     integer: u32,
     float: f64,
 };
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     variant1: Variant = .{ .string = "world" },
     variant2: Variant = .{ .float = 3.14 },
     number: u10 = 100,

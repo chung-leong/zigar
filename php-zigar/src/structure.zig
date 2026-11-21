@@ -57,11 +57,11 @@ pub const by_enum = .{
     .function = Function,
     .@"comptime" = Comptime,
 };
-pub const RefStatus = packed struct {
+pub const RefStatus = bitpack struct {
     checked: bool = false,
     broken: bool = false,
 };
-pub const VisitOptions = packed struct {
+pub const VisitOptions = bitpack struct {
     ignore_inactive: bool = true,
     ignore_uncreated: bool = true,
     ignore_arguments: bool = true,

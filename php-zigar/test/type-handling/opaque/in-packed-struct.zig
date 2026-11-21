@@ -4,7 +4,7 @@ var number: i32 = 1234;
 
 pub const Opaque = opaque {};
 
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     opaque1: Opaque = {},
     opaque2: Opaque = {},
     number: u10 = 100,

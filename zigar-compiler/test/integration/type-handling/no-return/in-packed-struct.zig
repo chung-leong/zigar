@@ -1,6 +1,6 @@
 const std = @import("std");
 
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     empty1: noreturn = unreachable,
     empty2: noreturn = unreachable,
     number: u10 = 100,

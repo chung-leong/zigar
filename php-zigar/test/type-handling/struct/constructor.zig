@@ -7,7 +7,7 @@ pub const ExternStruct = struct {
     number1: i32 = 123,
     number2: i32 = 456,
 };
-pub const PackedStruct = packed struct {
+pub const PackedStruct = bitpack struct {
     state1: bool = false,
     state2: bool = false,
     state3: bool = false,

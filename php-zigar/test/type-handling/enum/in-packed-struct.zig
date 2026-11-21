@@ -5,7 +5,7 @@ pub const Pet = enum(u4) {
     cat,
     monkey,
 };
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     pet1: Pet = Pet.monkey,
     pet2: Pet = Pet.dog,
     number: u10 = 100,

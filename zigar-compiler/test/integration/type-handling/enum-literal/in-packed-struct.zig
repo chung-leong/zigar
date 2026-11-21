@@ -1,6 +1,6 @@
 const std = @import("std");
 
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     literal1: @TypeOf(.enum_literal),
     literal2: @TypeOf(.enum_literal),
     number: u10 = 100,

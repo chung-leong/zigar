@@ -4,7 +4,7 @@ pub const Fn = *const fn () void;
 
 fn hello() void {}
 
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     function1: Fn = hello,
     number: u3 = 100,
     function2: Fn = hello,

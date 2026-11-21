@@ -158,7 +158,7 @@ fn Factory(comptime host: type, comptime module: type) type {
                         .has_slot = has_slot,
                         .has_pointer = pointer.has(T),
                         .is_extern = st.layout == .@"extern",
-                        .is_packed = st.layout == .@"packed",
+                        .is_packed = st.layout == .@"bitpack",
                         .is_tuple = st.is_tuple,
                         .is_optional = util.hasDefaultFields(T),
                     };
@@ -178,7 +178,7 @@ fn Factory(comptime host: type, comptime module: type) type {
                         .has_inaccessible = un.tag_type == null and pointer.has(T),
                         .has_selector = selector.has(T),
                         .is_extern = un.layout == .@"extern",
-                        .is_packed = un.layout == .@"packed",
+                        .is_packed = un.layout == .@"bitpack",
                     };
                 },
                 .error_union => |eu| init: {
@@ -570,7 +570,7 @@ fn Factory(comptime host: type, comptime module: type) type {
                 const is_typed_array = comptime can_be_typed_array and meta.call("isFieldTypedArray", .{ T, field_enum });
                 const can_be_plain = comptime !is_string and !is_typed_array and !is_clamped_array and canBePlain(FieldType);
                 const is_plain = comptime can_be_plain and meta.call("isFieldPlain", .{ T, field_enum });
-                const is_packed = @typeInfo(T).@"struct".layout == .@"packed";
+                const is_packed = @typeInfo(T).@"struct".layout == .@"bitpack";
                 const FT = if (comptime supported.is(FieldType)) FieldType else Unsupported;
                 try appendList(list, .{
                     .name = field_name,
@@ -1177,7 +1177,7 @@ fn Factory(comptime host: type, comptime module: type) type {
                     else => try host.createInteger(@intCast(initializer), int.signedness == .unsigned),
                 },
                 .comptime_int => try createValue(@as(util.IntFor(initializer), initializer)),
-                .@"enum" => try createValue(@intFromEnum(initializer)),
+                .@"enum" => try createValue(@backingInt(initializer)),
                 .pointer => switch (T) {
                     Value => initializer,
                     []const u8, [:0]const u8 => try host.createString(initializer),
@@ -1188,7 +1188,7 @@ fn Factory(comptime host: type, comptime module: type) type {
                 },
                 .optional => if (initializer) |v| try createValue(v) else null,
                 .@"struct" => |st| switch (st.layout) {
-                    .@"packed" => try createValue(@as(st.backing_integer.?, @bitCast(initializer))),
+                    .@"bitpack" => try createValue(@as(st.backing_integer.?, @bitCast(initializer))),
                     else => try createObject(initializer),
                 },
                 .null => null,

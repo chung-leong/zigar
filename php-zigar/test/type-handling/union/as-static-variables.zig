@@ -54,7 +54,7 @@ pub fn useMonkey() void {
     bare_union = BareUnion{ .monkey = 777 };
 }
 
-const PackedUnion = packed union {
+const PackedUnion = bitpack union {
     a: u4,
     b: u4,
     c: u4,

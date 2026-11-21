@@ -19,7 +19,7 @@ pub fn get(comptime T: type) ?usize {
         .@"opaque", .type => null,
         .error_set => @bitSizeOf(anyerror),
         .@"struct" => |st| switch (st.layout) {
-            .@"packed" => @bitSizeOf(T),
+            .@"bitpack" => @bitSizeOf(T),
             else => @sizeOf(T) * 8,
         },
         .int, .float, .bool, .vector, .@"enum" => @bitSizeOf(T),

@@ -1,6 +1,6 @@
 const std = @import("std");
 
-pub const StructA = packed struct {
+pub const StructA = bitpack struct {
     empty1: @TypeOf(null) = null,
     empty2: @TypeOf(null) = null,
     number: u10 = 100,

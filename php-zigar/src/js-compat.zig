@@ -21,7 +21,7 @@ const Value = php.Value;
 
 pub const ArrayBuffer = struct {
     buffer: *ByteBuffer,
-    flags: packed struct(usize) {
+    flags: bitpack struct(usize) {
         bytes_debug_output: bool = true,
         _: u63 = 0,
     } = .{},

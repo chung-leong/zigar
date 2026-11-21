@@ -267,7 +267,7 @@ pub const IteratorIterator = struct {
     iter: ObjectIterator,
     iter_object: *Object,
     index: usize,
-    flags: packed struct {
+    flags: bitpack struct {
         moved: bool = false,
         valid: bool = false,
     },
