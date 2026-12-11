@@ -2,6 +2,8 @@ const std = @import("std");
 const Import = std.Build.Module.Import;
 const builtin = @import("builtin");
 
+const Translator = @import("translate_c").Translator;
+
 const cfg = @import("build.cfg.zig");
 const extra = @import("build.extra.zig");
 
@@ -16,8 +18,9 @@ pub fn build(b: *std.Build) !void {
         if (builtin.target.cpu.arch == .x86_64 and cfg.multithreaded) break :default true;
         break :default null;
     };
-    const root_translate_c = b.addTranslateC(.{
-        .root_source_file = .{ .cwd_relative = cfg.zigar_src_path ++ "include/c.h" },
+    const root_translate_c = b.dependency("translate_c", .{});
+    const rt: Translator = .init(b, root_translate_c, .{
+        .c_source_file = .{ .cwd_relative = cfg.zigar_src_path ++ "include/c.h" },
         .target = target,
         .optimize = optimize,
     });
@@ -26,7 +29,7 @@ pub fn build(b: *std.Build) !void {
         .target = target,
         .optimize = optimize,
         .single_threaded = !cfg.multithreaded,
-        .imports = &.{.{ .name = "c", .module = root_translate_c.createModule() }},
+        .imports = &.{.{ .name = "c", .module = rt.mod }},
     });
     const lib = b.addLibrary(.{
         .linkage = .dynamic,
@@ -39,16 +42,17 @@ pub fn build(b: *std.Build) !void {
     });
     const zigar_import: []const Import = &.{.{ .name = "zigar", .module = zigar }};
     const use_c_header = @TypeOf(cfg.c_header_path) != @TypeOf(null);
-    const translate_c = switch (use_c_header) {
-        true => b.addTranslateC(.{
-            .root_source_file = .{ .cwd_relative = cfg.c_header_path },
+    const translate_c = b.dependency("translate_c", .{});
+    const t: Translator = switch (use_c_header) {
+        true => .init(b, translate_c, .{
+            .c_source_file = .{ .cwd_relative = cfg.c_header_path },
             .target = target,
             .optimize = optimize,
         }),
-        false => {},
+        false => undefined,
     };
     const c_import: []const Import = switch (use_c_header) {
-        true => &.{.{ .name = "c", .module = translate_c.createModule() }},
+        true => &.{.{ .name = "c", .module = t.mod }},
         false => &.{},
     };
     const extra_imports: []const Import = switch (@hasDecl(extra, "getImports")) {

@@ -1,6 +1,8 @@
 const std = @import("std");
 const builtin = @import("builtin");
 
+const Translator = @import("translate_c").Translator;
+
 pub fn build(b: *std.Build) !void {
     if (builtin.zig_version.major != 0 or builtin.zig_version.minor != 18) {
         @compileError("Unsupported Zig version");
@@ -13,23 +15,21 @@ pub fn build(b: *std.Build) !void {
     };
     const os = if (@hasDecl(@TypeOf(target), "getOsTag")) target.getOsTag() else target.result.os.tag;
 
-    const translate_c = b.addTranslateC(.{
-        .root_source_file = b.path("src/include/c.h"),
+    const translate_c = b.dependency("translate_c", .{});
+    const t: Translator = .init(b, translate_c, .{
+        .c_source_file = b.path("src/include/c.h"),
         .target = target,
         .optimize = optimize,
     });
-    translate_c.addIncludePath(b.path("../node-api-headers/include"));
-    translate_c.addIncludePath(b.path("./node_modules/node-api-headers/include"));
+    t.addIncludePath(b.path("../node-api-headers/include"));
+    t.addIncludePath(b.path("./node_modules/node-api-headers/include"));
 
     const mod = b.addModule("root", .{
         .root_source_file = b.path("src/addon.zig"),
         .target = target,
         .optimize = optimize,
         .imports = &.{
-            .{
-                .name = "c",
-                .module = translate_c.createModule(),
-            },
+            .{ .name = "c", .module = t.mod },
         },
         .link_libc = true,
     });
